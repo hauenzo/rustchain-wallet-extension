@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RustChain Wallet</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      min-height: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .header .subtitle {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .balance-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .balance-label {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    .balance-amount {
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .balance-address {
+      font-size: 11px;
+      opacity: 0.6;
+      margin-top: 8px;
+      font-family: monospace;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 12px;
+      padding: 16px 12px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .action-btn:active {
+      transform: translateY(0);
+    }
+
+    .action-btn .icon {
+      font-size: 24px;
+    }
+
+    .action-btn .label {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .wallet-list {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .wallet-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .wallet-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .wallet-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .wallet-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 20px;
+    }
+
+    .wallet-info {
+      flex: 1;
+    }
+
+    .wallet-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .wallet-address {
+      font-size: 11px;
+      opacity: 0.6;
+      font-family: monospace;
+    }
+
+    .wallet-balance {
+      text-align: right;
+    }
+
+    .wallet-balance-amount {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .wallet-balance-label {
+      font-size: 10px;
+      opacity: 0.6;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .empty-state .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #667eea;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Loading State -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Empty State (No Wallet) -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="icon">🦊</div>
+      <h3>No Wallet Yet</h3>
+      <p>Create or import a wallet to get started</p>
+      <button class="btn-primary" id="createWalletBtn">Create Wallet</button>
+    </div>
+
+    <!-- Main Wallet UI -->
+    <div id="walletUI" class="hidden">
+      <div class="header">
+        <h1>RustChain Wallet</h1>
+        <div class="subtitle">Secure RTC Wallet</div>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-label">Total Balance</div>
+        <div class="balance-amount" id="balanceAmount">0.00 RTC</div>
+        <div class="balance-address" id="currentAddress">RTC...</div>
+      </div>
+
+      <div class="actions">
+        <button class="action-btn" id="sendBtn">
+          <span class="icon">📤</span>
+          <span class="label">Send</span>
+        </button>
+        <button class="action-btn" id="receiveBtn">
+          <span class="icon">📥</span>
+          <span class="label">Receive</span>
+        </button>
+        <button class="action-btn" id="historyBtn">
+          <span class="icon">📜</span>
+          <span class="label">History</span>
+        </button>
+      </div>
+
+      <div class="wallet-list">
+        <div style="font-size: 12px; opacity: 0.8; margin-bottom: 12px;">My Wallets</div>
+        <div id="walletsContainer">
+          <!-- Wallets will be rendered here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
