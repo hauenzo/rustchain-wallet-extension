@@ -12,7 +12,7 @@ console.log('RustChain Wallet content script loaded');
  */
 function injectProvider() {
   const script = document.createElement('script');
-  script.src = chrome.runtime.getURL('injected.js');
+  script.src = chrome.runtime.getURL('src/injected.js');
   script.onload = function() {
     this.remove();
   };

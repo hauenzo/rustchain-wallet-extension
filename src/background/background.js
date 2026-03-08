@@ -8,9 +8,8 @@
  * - Inter-extension messaging
  */
 
-import { generateKeypair, signMessage } from '../crypto/crypto.js';
-import { decryptKeystore } from '../crypto/keystore.js';
-import { submitTransaction, getBalance } from '../api/rustchain.js';
+// Note: These imports are placeholders - actual implementation uses chrome.runtime messaging
+// Crypto and API functions are called through chrome.runtime.sendMessage
 
 // State
 let unlockedWallets = new Map(); // address -> decrypted wallet data

@@ -43,7 +43,7 @@ export default (env, argv) => {
       new CopyWebpackPlugin({
         patterns: [
           { from: 'manifest.json', to: 'manifest.json' },
-          { from: 'assets', to: 'assets' },
+          { from: 'assets', to: 'assets', noErrorOnMissing: true },
         ],
       }),
       new HtmlWebpackPlugin({
@@ -54,11 +54,6 @@ export default (env, argv) => {
     ],
     resolve: {
       extensions: ['.js', '.json'],
-      fallback: {
-        buffer: require.resolve('buffer/'),
-        crypto: require.resolve('crypto-browserify'),
-        stream: require.resolve('stream-browserify'),
-      },
     },
     devtool: isProd ? false : 'source-map',
     optimization: {
