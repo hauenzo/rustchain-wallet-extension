@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - RustChain Wallet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 24px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #555;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            background: #f0f0f0;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .security-features {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .security-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .security-features li:before {
+            content: "✅ ";
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .contact {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔒 Privacy Policy</h1>
+            <p class="subtitle">Last Updated: March 8, 2026</p>
+            
+            <div class="highlight">
+                <strong>Short Version:</strong> We don't collect, store, or share any of your personal data. Your private keys never leave your device.
+            </div>
+            
+            <h2>1. Introduction</h2>
+            <p>RustChain Wallet ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we handle your information when you use our browser extension.</p>
+            <p>By using RustChain Wallet, you agree to the practices described in this policy.</p>
+            
+            <h2>2. Information We DON'T Collect</h2>
+            <div class="security-features">
+                <ul>
+                    <li>We do NOT collect any personal information</li>
+                    <li>We do NOT collect your private keys or passwords</li>
+                    <li>We do NOT track your browsing history</li>
+                    <li>We do NOT use analytics or tracking services</li>
+                    <li>We do NOT display advertisements</li>
+                    <li>We do NOT sell or share your data with third parties</li>
+                </ul>
+            </div>
+            
+            <h2>3. Information We DO Collect</h2>
+            <h3>3.1 Locally Stored Data</h3>
+            <p>The following data is stored <strong>locally on your device</strong> only:</p>
+            <ul>
+                <li><strong>Encrypted Wallet Data:</strong> Your private keys are encrypted with AES-256-GCM and stored in Chrome's local storage</li>
+                <li><strong>Public Addresses:</strong> Your RTC addresses for displaying balances</li>
+                <li><strong>Transaction History:</strong> Cached transaction data for quick access</li>
+                <li><strong>Settings:</strong> Your preferred network settings and auto-lock timer</li>
+            </ul>
+            <p><strong>Important:</strong> All sensitive data is encrypted and never transmitted to our servers.</p>
+            
+            <h3>3.2 Network Communications</h3>
+            <p>To provide blockchain functionality, the extension communicates with RustChain nodes:</p>
+            <ul>
+                <li><strong>Balance Queries:</strong> Your public address is sent to RustChain nodes to check balances</li>
+                <li><strong>Transaction Submission:</strong> Signed transactions are broadcast to the RustChain network</li>
+                <li><strong>Default Node:</strong> 50.28.86.131 (RustChain mainnet)</li>
+                <li><strong>Custom Nodes:</strong> You can configure your own node URL</li>
+            </ul>
+            
+            <h2>4. How We Protect Your Data</h2>
+            <div class="security-features">
+                <h3>Security Features:</h3>
+                <ul>
+                    <li>AES-256-GCM encryption for all sensitive data</li>
+                    <li>PBKDF2 key derivation (100,000 iterations)</li>
+                    <li>Ed25519 cryptographic signatures</li>
+                    <li>BIP39 24-word mnemonic phrases</li>
+                    <li>Auto-lock after 5 minutes of inactivity</li>
+                    <li>No plaintext storage of private keys</li>
+                </ul>
+            </div>
+            
+            <h2>5. Data Sharing</h2>
+            <p><strong>We do NOT sell, trade, or rent your information to third parties.</strong></p>
+            <p>The only data shared is:</p>
+            <ul>
+                <li><strong>Public Addresses:</strong> Shared with RustChain nodes for balance queries (necessary for functionality)</li>
+                <li><strong>Signed Transactions:</strong> Broadcast to the RustChain network (necessary for transactions)</li>
+            </ul>
+            
+            <h2>6. Third-Party Services</h2>
+            <p>RustChain Wallet does not integrate with any third-party analytics, advertising, or tracking services.</p>
+            <p>The extension only communicates with:</p>
+            <ul>
+                <li>RustChain blockchain nodes (for balance queries and transaction submission)</li>
+                <li>Chrome Web Store (for updates and installation)</li>
+            </ul>
+            
+            <h2>7. Children's Privacy</h2>
+            <p>Our service is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13.</p>
+            
+            <h2>8. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We will notify you of any changes by:</p>
+            <ul>
+                <li>Posting the new Privacy Policy on this page</li>
+                <li>Updating the "Last Updated" date</li>
+            </ul>
+            <p>You are advised to review this Privacy Policy periodically for any changes.</p>
+            
+            <h2>9. Your Rights</h2>
+            <p>You have complete control over your data:</p>
+            <ul>
+                <li><strong>Access:</strong> You can view all your wallet data within the extension</li>
+                <li><strong>Export:</strong> You can export your wallets using your password</li>
+                <li><strong>Delete:</strong> You can delete wallets at any time</li>
+                <li><strong>Uninstall:</strong> Removing the extension deletes all locally stored data</li>
+            </ul>
+            
+            <h2>10. Data Retention</h2>
+            <p>Your wallet data is retained locally on your device for as long as you keep the extension installed.</p>
+            <p>When you uninstall the extension, all locally stored data is automatically deleted.</p>
+            
+            <h2>11. International Data Transfers</h2>
+            <p>RustChain Wallet operates globally. Your public addresses may be transmitted to RustChain nodes located in different countries. However, no sensitive personal data is transferred.</p>
+            
+            <h2>12. Legal Basis for Processing (GDPR)</h2>
+            <p>For users in the European Economic Area (EEA), our legal basis for processing data is:</p>
+            <ul>
+                <li><strong>Contract Performance:</strong> Processing necessary to provide wallet functionality</li>
+                <li><strong>Legitimate Interests:</strong> Maintaining security and preventing fraud</li>
+            </ul>
+            
+            <h2>13. California Privacy Rights (CCPA)</h2>
+            <p>California residents have the right to:</p>
+            <ul>
+                <li>Know what personal data is collected</li>
+                <li>Know if personal data is sold or disclosed (we don't)</li>
+                <li>Opt-out of the sale of personal data (not applicable)</li>
+                <li>Request deletion of personal data</li>
+            </ul>
+            
+            <div class="contact">
+                <h2>14. Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <ul>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/hauenzo/rustchain-wallet-extension" target="_blank">hauenzo/rustchain-wallet-extension</a></li>
+                    <li><strong>Bounty Program:</strong> <a href="https://github.com/Scottcjn/rustchain-bounties/issues/730" target="_blank">Issue #730</a></li>
+                    <li><strong>Source Code:</strong> <a href="https://github.com/hauenzo/rustchain-wallet-extension" target="_blank">Available on GitHub</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer">
+                <p><strong>RustChain Wallet</strong></p>
+                <p>Secure browser wallet for RustChain (RTC) cryptocurrency</p>
+                <p>Version 0.1.0 | Last Updated: March 8, 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
